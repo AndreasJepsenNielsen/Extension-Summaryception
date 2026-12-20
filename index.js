@@ -52,7 +52,7 @@ const TUNING = Object.freeze({
     // ── Injection Position ─────────────────────────────────────────
     // setExtensionPrompt(name, text, position, depth, scan, role)
     injectionPosition:        1,        // 0 = system prompt, 1 = in-chat
-    injectionDepth:           12,       // messages from generation point
+    injectionDepth:           9999,       // messages from generation point
     injectionScan:            false,    // watched by World Info?
     injectionRole:            1,        // 0 = system, 1 = user, 2 = assistant
 
