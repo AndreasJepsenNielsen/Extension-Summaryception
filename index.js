@@ -1538,7 +1538,9 @@ function updateInjection() {
         }
 
         const summaryBlock = assembleSummaryBlock();
-        if (summaryBlock === _lastInjected) return;
+        // SillyTavern clears extension prompts on chat change/reload; only skip when the slot still holds this text.
+        const current = SillyTavern.getContext().extensionPrompts?.[MODULE_NAME]?.value ?? '';
+        if (summaryBlock === _lastInjected && current === (summaryBlock || '')) return;
 
         setExtensionPrompt(MODULE_NAME, summaryBlock || '',
             TUNING.injectionPosition, TUNING.injectionDepth,
